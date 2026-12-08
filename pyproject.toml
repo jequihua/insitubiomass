@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miaproc"
+version = "0.0.1"
+description = "Individual-tree biomass and volume estimation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Julián Equihua"}]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0,<3.0",
+  "pyarrow>=14",
+]
+
+[project.scripts]
+miaproc = "miaproc.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "mypy>=1.8",
+]
+
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: larger integration or case-study tests",
+  "slow: long-running tests",
+]

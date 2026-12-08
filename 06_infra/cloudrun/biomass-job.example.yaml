@@ -1,0 +1,54 @@
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: miaproc-biomass-example
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      parallelism: 1
+      taskCount: 1
+      template:
+        spec:
+          serviceAccountName: <SERVICE_ACCOUNT_EMAIL>
+          maxRetries: 0
+          timeoutSeconds: 1800
+          containers:
+          - name: miaproc
+            image: <IMAGE_URI>
+            args:
+            - biomass
+            - enrich-table
+            - --input-table=/trees/observations.parquet
+            - --equations-path=/catalog/equations.parquet
+            - --output-table=/output/<UNIQUE_ATTEMPT>/enriched.parquet
+            - --output-run-json=/output/<UNIQUE_ATTEMPT>/run.json
+            env:
+            - {name: TMPDIR, value: /scratch}
+            volumeMounts:
+            - {name: trees, mountPath: /trees}
+            - {name: catalog, mountPath: /catalog}
+            - {name: output, mountPath: /output}
+            - {name: scratch, mountPath: /scratch}
+            resources:
+              limits: {cpu: "2", memory: 4Gi}
+          volumes:
+          - name: trees
+            csi:
+              driver: gcsfuse.run.googleapis.com
+              readOnly: true
+              volumeAttributes: {bucketName: <TREE_BUCKET>}
+          - name: catalog
+            csi:
+              driver: gcsfuse.run.googleapis.com
+              readOnly: true
+              volumeAttributes: {bucketName: <CATALOG_BUCKET>}
+          - name: output
+            csi:
+              driver: gcsfuse.run.googleapis.com
+              readOnly: false
+              volumeAttributes: {bucketName: <OUTPUT_BUCKET>}
+          - name: scratch
+            emptyDir: {medium: Memory, sizeLimit: 1Gi}
