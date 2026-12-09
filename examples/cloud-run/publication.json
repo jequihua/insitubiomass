@@ -1,0 +1,13 @@
+{
+  "date_utc": "2026-12-09",
+  "source_commit": "1bad3a4f6c095c79ce9b2741b119f44a0e0809e4",
+  "tag": "us-central1-docker.pkg.dev/manglaria-staging/cloud-run-source-deploy/insitubiomass:1bad3a4f6c095c79ce9b2741b119f44a0e0809e4",
+  "pushed_digest": "sha256:5d6cbb86dfcbb19d29758e9a3f1b84035835568691438b88a9cfa80cb72847eb",
+  "registry_pin": "us-central1-docker.pkg.dev/manglaria-staging/cloud-run-source-deploy/insitubiomass@sha256:5d6cbb86dfcbb19d29758e9a3f1b84035835568691438b88a9cfa80cb72847eb",
+  "pulled_refs": ["us-central1-docker.pkg.dev/manglaria-staging/cloud-run-source-deploy/insitubiomass@sha256:5d6cbb86dfcbb19d29758e9a3f1b84035835568691438b88a9cfa80cb72847eb"],
+  "platform": "linux/amd64",
+  "legacy_tags_before_and_after": {
+    "cli-r45": "sha256:9e8b10d0fbd6f7c1bd7725e095fefae8dffc025e1ef3b23ecee1cf639473220c",
+    "eddy-parquet-m003-20261023-19a0a983993e": "sha256:19a0a983993ec00698002e491187db9cfd08924619cd5743e6a0acc4b73e9a20"
+  }
+}

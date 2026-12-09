@@ -7,6 +7,10 @@ __pycache__/
 build/
 dist/
 *.parquet
+!examples/cloud-run/fixtures/dina/observations.parquet
+!examples/cloud-run/fixtures/dina/equations.parquet
+!examples/cloud-run/fixtures/infys/observations.parquet
+!examples/cloud-run/fixtures/infys/equations.parquet
 *.pq
 attempt-*/
 scratch-*/

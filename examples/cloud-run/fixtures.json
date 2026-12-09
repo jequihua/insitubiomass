@@ -1,0 +1,65 @@
+{
+  "dina": {
+    "tree": [
+      ["tree_id", "int32", [11, 11]],
+      ["species", "string", ["Canary alba", "Canary alba"]],
+      ["dbh_cm", "float64", [10.0, 7.0]],
+      ["life_stage", "string", ["Adult", "Juvenile"]],
+      ["note", "string", ["fabricated", null]]
+    ],
+    "equations": [
+      ["scientific_name_apg_raw", "string", ["Canary alba"]],
+      ["source_record_id", "string", ["dina-synthetic-1"]],
+      ["source_dataset", "string", ["dina"]],
+      ["equation_numpy_wd_fixed", "string", ["2 * diam"]],
+      ["response_units", "string", ["kg"]]
+    ],
+    "appended": [
+      ["biomass_estimate", "float64", [20.0, null]],
+      ["equation_used", "string", ["dina-synthetic-1", null]]
+    ],
+    "derivation": "Row 1 is adult: 2 * 10 = 20 kg. Row 2 is juvenile: skip, with both appended fields null.",
+    "row_counts": {"input": 2, "output": 2, "estimated": 1, "skipped": 1},
+    "match_status_counts": {"fallback_any_state": 1, "life_stage_not_adult": 1},
+    "tree_flags": {},
+    "equation_field_map": {},
+    "files": {
+      "tree": {"size_bytes": 1107, "sha256": "5c2b45e38f789cb6a77efcb59a867c6ad346a99e84355526a8e8c9cd659715b0"},
+      "equations": {"size_bytes": 1247, "sha256": "24854f14995049852912a7493384a5b1e2c217423c2a9eeb30c56001d47b2e3a"}
+    }
+  },
+  "infys": {
+    "tree": [
+      ["tree_id", "int32", [22, 22]],
+      ["taxon", "string", ["Canary rubra", "Canary rubra"]],
+      ["diam_cm", "float64", [25.0, 25.0]],
+      ["height_m", "float64", [5.0, null]],
+      ["note", "string", [null, "fabricated"]]
+    ],
+    "equations": [
+      ["taxon_name", "string", ["Canary rubra"]],
+      ["record_id", "string", ["infys-synthetic-1"]],
+      ["catalog", "string", ["infys"]],
+      ["volume_formula", "string", ["diam * alt / 1000"]],
+      ["fixed_formula", "string", ["9 * diam"]],
+      ["unit", "string", ["m3"]]
+    ],
+    "appended": [
+      ["biomass_estimate", "float64", [0.125, null]],
+      ["equation_used", "string", ["infys-synthetic-1", null]]
+    ],
+    "derivation": "Both trees match the same volume equation. Row 1: 25 * 5 / 1000 = 0.125 m³; the unused fixed formula gives 225. Row 2 lacks height: skip, with both appended fields null.",
+    "row_counts": {"input": 2, "output": 2, "estimated": 1, "skipped": 1},
+    "match_status_counts": {"fallback_any_state": 1, "height_missing": 1},
+    "tree_flags": {"--species-col": "taxon", "--dbh-col": "diam_cm", "--height-col": "height_m"},
+    "equation_field_map": {
+      "scientific_name_apg_raw": "taxon_name", "source_record_id": "record_id",
+      "source_dataset": "catalog", "equation_numpy": "volume_formula",
+      "equation_numpy_wd_fixed": "fixed_formula", "response_units": "unit"
+    },
+    "files": {
+      "tree": {"size_bytes": 1090, "sha256": "7ea667e12c61ea62895ee979e683fbdb4f68ca8233b0e6e33c7722f56d2f1e2f"},
+      "equations": {"size_bytes": 1302, "sha256": "a5a2ceae998943040cff81b114a7e4d363803fb2395eb28e900aaba10267241f"}
+    }
+  }
+}

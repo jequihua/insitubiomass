@@ -1,6 +1,15 @@
 # In Situ Biomass
 
-Estimate biomass or stem volume for individual trees from field measurements and an allometric equation catalog. The Python package and command are both called `miaproc`. Give the file job two Parquet files, one containing trees and one containing equations. It keeps every observation in order and appends the estimate and the ID of the equation that produced it.
+Give `miaproc` a table of measured trees and a catalog of allometric equations. It returns the same trees in the same order, with two extra columns: the estimate and the ID of the equation used. Trees that cannot be estimated stay in the table. A companion `run.json` lets the next person verify exactly which output they received.
+
+| What would you like to do? | Start here |
+| --- | --- |
+| Calculate a result you can check by hand | [Try it with two trees](#try-it-with-two-trees) using Python and the command line. |
+| Run the published image on Google Cloud | [Cloud Run walkthrough](examples/cloud-run/README.md) with the staged image, a synthetic dataset and local result retrieval. |
+| Run in a local container | [Docker bind-mount example](06_infra/biomass_handoff.md#build-and-run-with-bind-mounts) for your tree and equation files. |
+| Bring your own field data | Check the [tree columns](#tree-file-contract) and [equation catalog](#external-allometric-equations), then choose the equation family below. |
+
+### What the estimates mean
 
 | Equation family | Measurements | Result |
 | --- | --- | --- |
@@ -66,7 +75,7 @@ docker build --platform=linux/amd64 -t miaproc:biomass .
 docker run --rm --network none miaproc:biomass biomass enrich-table --help
 ```
 
-Mount the two inputs read-only and give each attempt its own output paths and writable scratch. The deployment guide includes runnable bind-mount commands, retry behavior and reader validation. [Deployment guide](06_infra/biomass_handoff.md) · [Cloud Run Job example](06_infra/cloudrun/biomass-job.example.yaml)
+Mount the two inputs read-only and give each attempt its own output paths and writable scratch. The deployment guide covers bind mounts, retries and reader validation. For the bucket-free run that was exercised in staging, follow the Cloud Run walkthrough. [Deployment guide](06_infra/biomass_handoff.md) · [Cloud Run walkthrough](examples/cloud-run/README.md)
 
 ## External allometric equations
 
